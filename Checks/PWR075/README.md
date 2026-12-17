@@ -272,6 +272,15 @@ included in this PWR075 documentation.
 
 </TabItem>
 
+<TabItem value="Intel Extensions">
+
+| Intel Extension                                                                                                  | Fortran Standard                                                                                                       |
+|------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
+| Partial `DATA` Initialization: This allows `DATA` statements to provide fewer values than elements to initialize | Fortran Standard requires that the number of values in a `DATA` statement matches the number of elements to initialize |
+| Implicit Array Reshaping: This allows initializing multi-dimensional arrays with rank-1 array values             | Fortran standard requires that the initial value is scalar or has the same shape as the array (e.g., via `reshape`)    |
+
+</TabItem>
+
 </Tabs>
 
 ### Related resources
