@@ -29,12 +29,25 @@ challenges modern Fortran compilers, as their ability to optimize code is
 hindered when facing complex program flows that are further obscured by the
 heavy usage of legacy constructs.
 
-Programming languages typically label outdated features as "deprecated", rather
-than removing them entirely. This approach presents a significant challenge in
-manually identifying legacy constructs in codebases. Fortran compilers might not
-always flag these elements as problematic, as they remain compilable, or they
-might only generate subtle deprecation warnings that are easily missed in large
-project compilations.
+Outdated Fortran features are typically referred to as "legacy" or
+"deprecated", but the standard actually distinguishes two categories:
+
+- **Obsolescent features** remain part of the standard, but may be deleted in a
+  future revision. Therefore, standard-conforming compilers must still support
+  them.
+
+- **Deleted features** have been removed from the standard, so compilers may
+  omit their support.
+
+Identifying legacy constructs in a codebase is a significant challenge. Fortran
+compilers might not always flag these elements as problematic if they remain
+compilable, or they might only generate subtle warnings that are easily missed
+in large project compilations.
+
+This tolerance can also give a false sense of portability to the codebase. A
+project that relies on deleted features may build without issues with one
+compiler, but fail with another standard-conforming compiler, or even with the
+same compiler but under stricter settings (e.g., using `gfortran -std=f2018`).
 
 Among current best practices for modernizing Fortran code, we can find:
 
