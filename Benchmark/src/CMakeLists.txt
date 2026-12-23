@@ -25,3 +25,8 @@ add_benchmark(PWR082)
 add_benchmark(PWR083)
 add_benchmark(PWR086)
 add_benchmark(PWR087)
+if (OCB_Fortran_COMPILER_ID STREQUAL "Intel" OR
+    OCB_Fortran_COMPILER_ID STREQUAL "IntelLLVM")
+  # Depends on an Intel Fortran library
+  add_benchmark(PWR090)
+endif()
